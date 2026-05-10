@@ -14,9 +14,14 @@ export default function FacultyDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    facultyAPI.getDashboard()
-      .then(res => { setData(res.data.data); setLoading(false); })
-      .catch(() => { setError('Failed to load dashboard.'); setLoading(false); });
+    const fetchDashboard = () => {
+      facultyAPI.getDashboard()
+        .then(res => { setData(res.data.data); setLoading(false); })
+        .catch(() => { setError('Failed to load dashboard.'); setLoading(false); });
+    };
+    fetchDashboard();
+    const interval = setInterval(fetchDashboard, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   if (loading) return <Layout><div className="loading-spinner"><div className="spinner"></div></div></Layout>;

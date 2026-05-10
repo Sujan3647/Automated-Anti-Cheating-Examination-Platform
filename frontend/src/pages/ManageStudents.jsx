@@ -155,12 +155,27 @@ export default function ManageStudents() {
 
       {/* ── Students Table ── */}
       <div className="card">
-        <div className="card-header">
-          <h2 className="card-title">
+        <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h2 className="card-title" style={{ display: 'flex', alignItems: 'center' }}>
             <HiOutlineUsers style={{ marginRight: 8 }} />
             Students ({students.length})
             {joined > 0 && <span style={{ marginLeft: 8, fontSize: '0.8rem', color: '#22c55e', fontWeight: 500 }}>• {joined} active</span>}
           </h2>
+          <button 
+            className="btn btn-danger btn-sm"
+            style={{ borderRadius: 6, fontSize: '0.75rem', padding: '4px 12px' }}
+            onClick={async () => {
+              if (confirm('Are you sure you want to REMOVE ALL students from your class? This will delete their accounts and progress.')) {
+                try {
+                  await facultyAPI.clearStudents();
+                  setStudents([]);
+                  setClassLink(prev => ({ ...prev, studentCount: 0 }));
+                } catch (e) { alert(e.response?.data?.message || 'Error clearing students'); }
+              }
+            }}
+          >
+            Clear All Students
+          </button>
         </div>
 
         {students.length > 0 ? (

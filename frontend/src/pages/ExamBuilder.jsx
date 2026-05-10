@@ -27,7 +27,11 @@ export default function ExamBuilder() {
       }).catch(() => setLoading(false));
   };
 
-  useEffect(() => { load(); }, [id]);
+  useEffect(() => { 
+    load(); 
+    const interval = setInterval(load, 3000);
+    return () => clearInterval(interval);
+  }, [id]);
 
   const addQuestion = async (e) => {
     e.preventDefault();

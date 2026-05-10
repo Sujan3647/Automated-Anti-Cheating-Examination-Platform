@@ -390,4 +390,9 @@ public class AuthService {
         userRepository.save(faculty);
         return faculty.getClassJoinEnabled();
     }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void clearFacultyStudents(Long facultyId) {
+        userRepository.deleteByCreatedByFacultyId(facultyId);
+    }
 }

@@ -40,6 +40,12 @@ public class MonitoringController {
                 logs.stream().map(this::toLogMap).collect(Collectors.toList())));
     }
 
+    @DeleteMapping("/logs")
+    public ResponseEntity<?> clearLogs() {
+        logService.deleteAllLogs();
+        return ResponseEntity.ok(ApiResponse.success("All logs cleared"));
+    }
+
     private Map<String, Object> toLogMap(ActivityLog log) {
         Map<String, Object> map = new HashMap<>();
         map.put("id", log.getId());

@@ -75,6 +75,7 @@ export const facultyAPI = {
   getClassJoinCode: () => api.get('/faculty/class-join-code'),
   regenerateClassJoinCode: () => api.post('/faculty/class-join-code/regenerate'),
   toggleClassJoinCode: () => api.post('/faculty/class-join-code/toggle'),
+  clearStudents: () => api.delete('/faculty/students'),
 };
 
 // Student APIs
@@ -92,6 +93,7 @@ export const monitoringAPI = {
   getRecentLogs: () => api.get('/monitoring/logs'),
   getAttemptLogs: (attemptId) => api.get(`/monitoring/logs/attempt/${attemptId}`),
   getUserLogs: (userId) => api.get(`/monitoring/logs/user/${userId}`),
+  clearLogs: () => api.delete('/monitoring/logs'),
 };
 
 export default api;

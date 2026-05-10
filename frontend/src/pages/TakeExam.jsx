@@ -17,6 +17,14 @@ export default function TakeExam() {
   const [result, setResult] = useState(null);
   const [terminated, setTerminated] = useState(false);
   const attemptIdRef = useRef(null);
+  const answersRef = useRef({});
+  const submittedRef = useRef(false);
+  const terminatedRef = useRef(false);
+
+  // Keep refs in sync with state
+  useEffect(() => { answersRef.current = answers; }, [answers]);
+  useEffect(() => { submittedRef.current = submitted; }, [submitted]);
+  useEffect(() => { terminatedRef.current = terminated; }, [terminated]);
 
   // Start exam
   useEffect(() => {
@@ -32,12 +40,28 @@ export default function TakeExam() {
     });
   }, [id]);
 
-  // Timer
+  const handleSubmit = useCallback(async () => {
+    if (submittedRef.current || terminatedRef.current) return;
+    try {
+      const res = await studentAPI.submitExam(attemptIdRef.current, answersRef.current);
+      setResult(res.data.data);
+      setSubmitted(true);
+    } catch (err) {
+      alert(err.response?.data?.message || 'Failed to submit');
+    }
+  }, []);
+
+  // Timer — uses refs so it never needs to be recreated
   useEffect(() => {
     if (!examData || submitted || terminated) return;
     const timer = setInterval(() => {
       setTimeLeft(prev => {
-        if (prev <= 1) { clearInterval(timer); handleSubmit(); return 0; }
+        if (prev <= 1) {
+          clearInterval(timer);
+          // Submit asynchronously outside the state setter
+          setTimeout(() => handleSubmit(), 0);
+          return 0;
+        }
         return prev - 1;
       });
     }, 1000);
@@ -72,7 +96,7 @@ export default function TakeExam() {
   }, [examData, submitted, terminated]);
 
   const reportWarning = useCallback(async (reason) => {
-    if (!attemptIdRef.current || submitted || terminated) return;
+    if (!attemptIdRef.current || submittedRef.current || terminatedRef.current) return;
     try {
       const res = await studentAPI.reportWarning(attemptIdRef.current, reason);
       const data = res.data.data;
@@ -80,22 +104,11 @@ export default function TakeExam() {
       setWarning({ reason, count: data.warningsCount });
       if (data.terminated) {
         setTerminated(true);
-        setResult({ score: 0, totalMarks: examData.totalMarks, status: 'TERMINATED' });
+        setResult({ score: 0, totalMarks: examData?.totalMarks, status: 'TERMINATED' });
       }
       setTimeout(() => setWarning(null), 3000);
     } catch (e) { /* silent */ }
-  }, [submitted, terminated, examData]);
-
-  const handleSubmit = useCallback(async () => {
-    if (submitted || terminated) return;
-    try {
-      const res = await studentAPI.submitExam(attemptIdRef.current, answers);
-      setResult(res.data.data);
-      setSubmitted(true);
-    } catch (err) {
-      alert(err.response?.data?.message || 'Failed to submit');
-    }
-  }, [submitted, terminated, answers]);
+  }, [examData]);
 
   const formatTime = (s) => {
     const m = Math.floor(s / 60);

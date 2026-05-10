@@ -13,8 +13,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString(exclude = {"faculty", "questions"})
-@EqualsAndHashCode(exclude = {"faculty", "questions"})
+@ToString(exclude = {"faculty", "questions", "attempts"})
+@EqualsAndHashCode(exclude = {"faculty", "questions", "attempts"})
 public class Exam {
 
     @Id
@@ -27,7 +27,7 @@ public class Exam {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "faculty_id", nullable = false)
     private User faculty;
 
@@ -54,6 +54,10 @@ public class Exam {
     @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<Question> questions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "exam", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<Attempt> attempts = new ArrayList<>();
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

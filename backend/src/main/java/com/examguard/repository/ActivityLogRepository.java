@@ -9,4 +9,6 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
     List<ActivityLog> findByAttemptIdOrderByTimestampDesc(Long attemptId);
     List<ActivityLog> findByEventTypeOrderByTimestampDesc(String eventType);
     List<ActivityLog> findTop100ByOrderByTimestampDesc();
+    void deleteByUserId(Long userId);
+    void deleteAll();
 }

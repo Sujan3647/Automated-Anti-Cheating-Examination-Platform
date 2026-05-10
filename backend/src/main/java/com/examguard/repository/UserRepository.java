@@ -16,4 +16,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEnrollmentNo(String enrollmentNo);
     Optional<User> findByEnrollmentNo(String enrollmentNo);
     long countByCreatedByFacultyId(Long facultyId);
+    void deleteByCreatedByFacultyId(Long facultyId);
 }

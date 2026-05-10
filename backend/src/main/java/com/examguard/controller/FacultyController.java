@@ -304,6 +304,19 @@ public class FacultyController {
         }
     }
 
+    @DeleteMapping("/students")
+    public ResponseEntity<?> clearStudents() {
+        try {
+            User faculty = authService.getCurrentUser();
+            authService.clearFacultyStudents(faculty.getId());
+            logService.log(faculty, null, "STUDENTS_CLEARED",
+                    "Faculty cleared all students from the class", null);
+            return ResponseEntity.ok(ApiResponse.success("All students removed from your class"));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
+        }
+    }
+
     // ========== HELPER METHODS ==========
 
     private Map<String, Object> toExamMap(Exam exam) {

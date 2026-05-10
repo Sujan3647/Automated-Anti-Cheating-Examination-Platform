@@ -102,10 +102,12 @@ public class AttemptService {
         return saved;
     }
 
+    @Transactional(readOnly = true)
     public List<Attempt> getStudentAttempts(Long studentId) {
         return attemptRepository.findByStudentId(studentId);
     }
 
+    @Transactional(readOnly = true)
     public List<Attempt> getExamAttempts(Long examId) {
         return attemptRepository.findByExamId(examId);
     }

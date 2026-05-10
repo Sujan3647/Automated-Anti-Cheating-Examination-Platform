@@ -38,14 +38,17 @@ public class ExamService {
         return examRepository.save(exam);
     }
 
+    @Transactional(readOnly = true)
     public List<Exam> getFacultyExams(Long facultyId) {
         return examRepository.findByFacultyIdOrderByCreatedAtDesc(facultyId);
     }
 
+    @Transactional(readOnly = true)
     public List<Exam> getActiveExams() {
         return examRepository.findByActiveTrue();
     }
 
+    @Transactional(readOnly = true)
     public Exam getExamById(Long id) {
         return examRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Exam not found"));
@@ -87,6 +90,7 @@ public class ExamService {
         return examRepository.save(exam);
     }
 
+    @Transactional(readOnly = true)
     public Map<String, Object> getExamDetails(Long examId) {
         Exam exam = getExamById(examId);
         List<Question> questions = questionRepository.findByExamIdOrderByOrderNumberAsc(examId);

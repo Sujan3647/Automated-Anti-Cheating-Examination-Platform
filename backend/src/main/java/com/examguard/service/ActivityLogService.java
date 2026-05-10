@@ -40,4 +40,9 @@ public class ActivityLogService {
     public List<ActivityLog> getLogsByEventType(String eventType) {
         return activityLogRepository.findByEventTypeOrderByTimestampDesc(eventType);
     }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void deleteAllLogs() {
+        activityLogRepository.deleteAll();
+    }
 }

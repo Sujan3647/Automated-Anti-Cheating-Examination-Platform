@@ -7,7 +7,14 @@ export default function FacultyMonitoring() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    monitoringAPI.getRecentLogs().then(res => { setLogs(res.data.data || []); setLoading(false); }).catch(() => setLoading(false));
+    const fetchLogs = () => {
+      monitoringAPI.getRecentLogs()
+        .then(res => { setLogs(res.data.data || []); setLoading(false); })
+        .catch(() => setLoading(false));
+    };
+    fetchLogs();
+    const interval = setInterval(fetchLogs, 3000);
+    return () => clearInterval(interval);
   }, []);
 
   const getTypeClass = (type) => {
@@ -26,8 +33,24 @@ export default function FacultyMonitoring() {
         <p className="page-subtitle">Real-time activity logs and security events</p>
       </div>
       <div className="card">
-        <div className="card-header"><h2 className="card-title">Activity Logs</h2>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{logs.length} events</span>
+        <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h2 className="card-title">Activity Logs</h2>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{logs.length} events</span>
+            <button 
+              className="btn btn-danger btn-sm" 
+              onClick={async () => {
+                if(confirm('Clear all activity logs?')) {
+                  try {
+                    await monitoringAPI.clearLogs();
+                    setLogs([]);
+                  } catch(e) { alert('Error clearing logs'); }
+                }
+              }}
+            >
+              Clear Logs
+            </button>
+          </div>
         </div>
         {logs.length > 0 ? logs.map(log => (
           <div key={log.id} className="log-entry">
