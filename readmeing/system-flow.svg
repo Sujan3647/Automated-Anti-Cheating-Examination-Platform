@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="280" viewBox="0 0 980 280">
+  <style>
+    .bg { fill: #0b1220; }
+    .node { fill: #0f172a; stroke: #94a3b8; stroke-width: 2; }
+    .minor { fill: #0b1324; stroke: #475569; stroke-width: 1.5; }
+    .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; fill: #e2e8f0; }
+    .label-sm { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; fill: #cbd5f5; }
+    .path { fill: none; stroke: #38bdf8; stroke-width: 3; stroke-dasharray: 6 6; }
+    .path-muted { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 4 6; }
+    .dot { fill: #f59e0b; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="980" height="280" rx="12" />
+
+  <text class="label" x="40" y="32">System Flow (Animated)</text>
+
+  <rect class="node" x="40" y="70" width="220" height="80" rx="10" />
+  <rect class="node" x="360" y="70" width="220" height="80" rx="10" />
+  <rect class="node" x="700" y="70" width="220" height="80" rx="10" />
+
+  <rect class="minor" x="360" y="180" width="220" height="60" rx="8" />
+  <rect class="minor" x="40" y="180" width="220" height="60" rx="8" />
+
+  <text class="label" x="150" y="118" text-anchor="middle">Frontend (React)</text>
+  <text class="label" x="470" y="118" text-anchor="middle">Backend (API)</text>
+  <text class="label" x="810" y="118" text-anchor="middle">PostgreSQL</text>
+
+  <text class="label-sm" x="150" y="214" text-anchor="middle">Clerk Auth</text>
+  <text class="label-sm" x="470" y="214" text-anchor="middle">Activity Logs</text>
+
+  <path class="path" d="M 260 110 L 360 110" />
+  <path class="path" d="M 580 110 L 700 110" />
+  <path class="path-muted" d="M 260 210 L 360 210" />
+
+  <circle class="dot" r="6">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 260 110 L 360 110" />
+  </circle>
+  <circle class="dot" r="6">
+    <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 580 110 L 700 110" />
+  </circle>
+  <circle class="dot" r="5">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 260 210 L 360 210" />
+  </circle>
+</svg>

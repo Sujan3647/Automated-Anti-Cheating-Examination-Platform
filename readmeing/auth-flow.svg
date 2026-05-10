@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300">
+  <style>
+    .bg { fill: #0b1220; }
+    .lane { fill: #0b1324; stroke: #64748b; stroke-width: 2; }
+    .step { fill: #0f172a; stroke: #475569; stroke-width: 1.5; }
+    .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; fill: #e2e8f0; }
+    .label-sm { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; fill: #cbd5f5; }
+    .path { fill: none; stroke: #38bdf8; stroke-width: 2.5; stroke-dasharray: 6 6; }
+    .dot { fill: #f97316; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="980" height="300" rx="12" />
+  <text class="label" x="40" y="32">Auth Token Flow</text>
+
+  <rect class="lane" x="40" y="50" width="900" height="70" rx="10" />
+  <rect class="lane" x="40" y="170" width="900" height="70" rx="10" />
+
+  <text class="label" x="90" y="92">Clerk JWT</text>
+  <text class="label" x="90" y="212">App JWT</text>
+
+  <rect class="step" x="210" y="68" width="150" height="34" rx="6" />
+  <rect class="step" x="410" y="68" width="150" height="34" rx="6" />
+  <rect class="step" x="610" y="68" width="150" height="34" rx="6" />
+
+  <rect class="step" x="210" y="188" width="150" height="34" rx="6" />
+  <rect class="step" x="410" y="188" width="150" height="34" rx="6" />
+  <rect class="step" x="610" y="188" width="150" height="34" rx="6" />
+
+  <text class="label-sm" x="285" y="90" text-anchor="middle">Validate</text>
+  <text class="label-sm" x="485" y="90" text-anchor="middle">Resolve Email</text>
+  <text class="label-sm" x="685" y="90" text-anchor="middle">Set Context</text>
+
+  <text class="label-sm" x="285" y="210" text-anchor="middle">Verify JWT</text>
+  <text class="label-sm" x="485" y="210" text-anchor="middle">Load User</text>
+  <text class="label-sm" x="685" y="210" text-anchor="middle">Set Context</text>
+
+  <path class="path" d="M 180 85 L 900 85" />
+  <path class="path" d="M 180 205 L 900 205" />
+
+  <circle class="dot" r="6">
+    <animateMotion dur="3.2s" repeatCount="indefinite" path="M 180 85 L 900 85" />
+  </circle>
+  <circle class="dot" r="6">
+    <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M 180 205 L 900 205" />
+  </circle>
+</svg>

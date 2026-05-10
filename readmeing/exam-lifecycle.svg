@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300">
+  <style>
+    .bg { fill: #0b1220; }
+    .state { fill: #0b1324; stroke: #64748b; stroke-width: 2; }
+    .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; fill: #e2e8f0; }
+    .arrow { stroke: #38bdf8; stroke-width: 2.5; marker-end: url(#arrow); }
+    .arrow-muted { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 4 6; marker-end: url(#arrowMuted); }
+    .pulse { fill: #22c55e; opacity: 0.35; }
+    .dot { fill: #f59e0b; }
+  </style>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowMuted" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="980" height="300" rx="12" />
+  <text class="label" x="40" y="32">Exam Lifecycle</text>
+
+  <rect class="state" x="40" y="70" width="150" height="60" rx="8" />
+  <rect class="state" x="220" y="70" width="150" height="60" rx="8" />
+  <rect class="state" x="400" y="70" width="150" height="60" rx="8" />
+  <rect class="state" x="580" y="70" width="150" height="60" rx="8" />
+  <rect class="state" x="760" y="70" width="150" height="60" rx="8" />
+
+  <rect class="state" x="400" y="180" width="150" height="60" rx="8" />
+  <text class="label" x="475" y="216" text-anchor="middle">Terminated</text>
+
+  <text class="label" x="115" y="106" text-anchor="middle">Draft</text>
+  <text class="label" x="295" y="106" text-anchor="middle">Active</text>
+  <text class="label" x="475" y="106" text-anchor="middle">In Progress</text>
+  <text class="label" x="655" y="106" text-anchor="middle">Completed</text>
+  <text class="label" x="835" y="106" text-anchor="middle">Flagged</text>
+
+  <line class="arrow" x1="190" y1="100" x2="220" y2="100" />
+  <line class="arrow" x1="370" y1="100" x2="400" y2="100" />
+  <line class="arrow" x1="550" y1="100" x2="580" y2="100" />
+  <line class="arrow" x1="730" y1="100" x2="760" y2="100" />
+
+  <line class="arrow-muted" x1="475" y1="130" x2="475" y2="180" />
+
+  <rect class="pulse" x="400" y="70" width="150" height="60" rx="8">
+    <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2.2s" repeatCount="indefinite" />
+  </rect>
+
+  <circle class="dot" r="5">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M 190 100 L 760 100" />
+  </circle>
+</svg>
